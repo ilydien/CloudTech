@@ -43,7 +43,8 @@ RUN mkdir -p /app/state/data /home/app/.prefect \
     && useradd --uid 1000 --create-home --home-dir /home/app --shell /bin/bash app \
     && chown -R app:app /app /home/app
 
-ENV HOME=/home/app
+ENV HOME=/home/app \
+    PYTHONPATH=/app
 USER app
 
 # Smoke test: paket bisa diimpor tanpa menyentuh storage/jaringan.
