@@ -119,7 +119,7 @@ def runs(req: func.HttpRequest) -> func.HttpResponse:
     return _json_response({"runs": records}, status_code=200)
 
 
-@app.route(route="admin/retrain", methods=["POST"])
+@app.route(route="retrain", methods=["POST"])
 def retrain(req: func.HttpRequest) -> func.HttpResponse:
     expected = os.getenv("ADMIN_TOKEN")
     if not expected:
