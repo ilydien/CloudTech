@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Bundle Azure Function (thin package)
+        run: bash function_app/bundle.sh
+
+      - name: Verify bundle contents
+        run: |
+          test -f function_app/ihsg/config.py
+          test -f function_app/ihsg/storage.py
+          test -f function_app/ihsg/serving/handler.py
+          test ! -f function_app/ihsg/models/seq.py
