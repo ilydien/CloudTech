@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+README.md
+.venv
+**/__pycache__
+**/*.py[cod]
+backend/tests
+.pytest_cache
+frontend/node_modules
+frontend/dist
+frontend/.vite
+**/*.test.js
+**/*.log
+.openchamber
